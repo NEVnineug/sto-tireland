@@ -51,4 +51,5 @@ npm run serve     # локальний перегляд: http://localhost:8080/u
    та на сторінки послуг.
 4. **Аналітика.** Події вже пушаться у `window.dataLayer`: `phone_click`, `booking_open`,
    `lead_form_start`, `lead_submit`, `lead_error`, `map_open` — достатньо підключити GTM.
-5. **Блог.** Посилання статей ведуть на наявні URL оригінального блогу (`src/data.mjs → blog`).
+5. **Домен.** Сайт зараз опублікований на GitHub Pages: https://nevnineug.github.io/sto-tireland/ — при перенесенні на власний домен змініть `deployBase` у `src/data.mjs` на `'/'` і перезберіть.
+6. **Блог.** Посилання статей ведуть на наявні URL оригінального блогу (`src/data.mjs → blog`).

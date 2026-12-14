@@ -8,6 +8,8 @@ export const company = {
   legal: 'СТО Тайр Ленд',
   tagline: 'Станція технічного обслуговування',
   site: 'https://sto-tireland.com.ua',
+  // корінь, з якого відкривається сайт (потрібен для 404.html): '/sto-tireland/' на GitHub Pages, '/' на власному домені
+  deployBase: '/sto-tireland/',
   city: 'Київ',
   district: "Солом'янський район",
   address: 'вул. Святослава Хороброго, 26А',

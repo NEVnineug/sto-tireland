@@ -260,7 +260,7 @@ ${baseScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical(path)}">
+${path === "404.html" ? "<meta name=\"robots\" content=\"noindex\">" : `<link rel="canonical" href="${canonical(path)}">`}
 <meta name="theme-color" content="#121417">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
@@ -879,7 +879,7 @@ function redirect(path, target, title) {
 function notFound() {
   const path = '404.html';
   CUR = path;
-  // 404 на GitHub Pages віддається з будь-якого шляху, тому використовуємо абсолютні посилання на корінь репозиторію не можна — даємо відносні від кореня і <base>
+  // 404 віддається з будь-якого шляху — посилання відносні від кореня сайту + статичний <base> (deployBase)
   const body = `
 <section class="phero phero--simple nf">
   <div class="hero__grid-bg" aria-hidden="true"></div>
@@ -894,8 +894,9 @@ function notFound() {
   </div>
 </section>`;
   layout({ path, title: 'Сторінку не знайдено | СТО Тайр Ленд', desc: 'Сторінку не знайдено.', body,
-    // 404 віддається з довільного шляху — визначаємо корінь сайту (GitHub Pages project site або домен)
-    baseScript: `<script>(function(){var h=location.hostname,s=location.pathname.split('/')[1];var b=/github\\.io$/.test(h)&&s?'/'+s+'/':'/';document.write('<base href="'+b+'">');})();</script>` });
+    // 404 віддається з довільного шляху, тому потрібна статична база (корінь сайту).
+    // GitHub Pages: '/sto-tireland/'; власний домен: '/'. Див. README.
+    baseScript: `<base href="${C.deployBase}">` });
 }
 
 // ---------- build ----------
