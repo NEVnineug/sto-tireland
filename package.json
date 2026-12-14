@@ -1,0 +1,11 @@
+{
+  "name": "sto-tireland",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Редизайн сайту СТО Тайр Ленд — статичний сайт без залежностей",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}
